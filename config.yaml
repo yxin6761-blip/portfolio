@@ -1,0 +1,45 @@
+# ===== BOSS直聘简历筛选配置 =====
+
+# 招聘职位名称
+job_title: "高级后端工程师"
+
+# （可选）职位申请者列表页 URL，留空则浏览器打开后由你手动导航
+job_url: ""
+
+# 每次最多处理多少份简历（控制 AI 费用）
+max_resumes: 30
+
+# ---------- 候选人基本要求 ----------
+requirements:
+  min_experience_years: 3        # 最低工作年限
+  min_education: "本科"           # 专科 / 本科 / 硕士 / 博士
+  max_salary_k: 0                # 期望薪资上限（K），0 = 不限
+
+# ---------- 技术要求（供 AI 参考评分）----------
+technical_requirements:
+  must_have:                     # 必须具备
+    - Python
+    - MySQL 或 PostgreSQL
+    - RESTful API 开发
+  nice_to_have:                  # 加分项
+    - Docker / Kubernetes
+    - Redis
+    - 微服务架构
+    - 高并发系统经验
+
+# ---------- AI 评分配置 ----------
+scoring:
+  anthropic_api_key: ""          # 填此处 或 设置环境变量 ANTHROPIC_API_KEY
+  model: "claude-opus-4-8"
+  score_threshold: 60            # 低于此分不推荐
+
+# ---------- 自定义评分说明 ----------
+# 告诉 AI 你最看重什么，会直接影响评分逻辑
+custom_notes: |
+  重点关注：
+  1. 有知名互联网公司工作经验（BAT / 字节 / 美团等优先）
+  2. 主导过实际项目，而非纯执行
+  3. 跳槽频率合理（每份工作至少 1.5 年）
+  扣分项：
+  1. 简历描述过于模糊，缺乏量化成果
+  2. 技术栈过于陈旧（仅 Python 2 / Django 1.x）
